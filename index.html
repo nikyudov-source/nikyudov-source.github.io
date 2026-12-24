@@ -32,7 +32,7 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;margin:0}
 
 /* шапка */
-.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top{position:fixed;left:0;right:0;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
 .top.scrolled{border-color:var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font:600 15px/1 var(--display);text-decoration:none}
@@ -44,6 +44,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;margin
 .btn-ghost:hover{background:var(--line)}
 .btn svg{width:18px;height:18px;flex:none}
 .top .btn{padding:11px 18px;font-size:14px}
+main{padding-top:64px}
 
 /* первый экран */
 .hero{display:grid;gap:40px;padding:44px 0 64px;align-items:center}
