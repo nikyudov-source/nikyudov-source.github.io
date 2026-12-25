@@ -155,7 +155,7 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><i id="brandInit"></i><span id="brandName"></span></a>
-  <a class="btn btn-main" href="#write">Написать</a>
+  <a class="btn btn-main" id="topWrite" href="#write">Написать</a>
 </div></header>
 
 <main class="wrap">
@@ -251,6 +251,7 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
   // бот-продавец: работы, цены и бриф круглые сутки (скилл «Бот-продавец»)
   if (M.bot) links.push({ k: 'telegram', label: 'Бот: работы и заявка', href: M.bot.startsWith('http') ? M.bot : `https://t.me/${M.bot.replace(/^@/, '')}` });
   const ctaHtml = links.map((l, i) => `<a class="btn ${i === 0 ? 'btn-main' : 'btn-ghost'}" href="${esc(l.href)}" target="_blank" rel="noopener" ${l.copy ? 'data-copy' : ''}>${ico[l.k]}${l.label}</a>`).join('') || '<span>Добавьте мессенджер: «добавь в витрину Telegram …»</span>';
+  if (links[0]) { $('topWrite').href = links.find((l) => l.k === 'telegram')?.href || links[0].href; $('topWrite').target = '_blank'; $('topWrite').rel = 'noopener'; }
   document.querySelectorAll('[data-cta]').forEach((el) => { el.innerHTML = ctaHtml; });
   const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 3200); };
   document.addEventListener('click', (e) => {
